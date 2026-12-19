@@ -1,5 +1,5 @@
-# Use the official Node.js 20 Alpine image as the base image
-FROM node:20-alpine
+# Use the official Node.js 26 Alpine image as the base image
+FROM node:26-alpine
 
 # Add a group and a user named 'app' to run the application
 RUN addgroup app && adduser -S -G app app
