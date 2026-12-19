@@ -59,11 +59,11 @@ export const experience = [
     open: true,
     bullets: [
       'Built from scratch and deployed an Outlook add-in (Office.js, Spring Boot, MSAL) linking emails to Dynamics 365 records for 125 North American sales users',
-      'Refactored and redesigned the case process into Dynamics 365 in a Spring Boot (Java) service (Hibernate/JPA); maintain opportunity publishing via RabbitMQ',
+      'Co-developed the redesign of the case process into Dynamics 365 in a Spring Boot (Java) service (Hibernate/JPA); maintain opportunity publishing via RabbitMQ',
       'Plan, design, and implement Databricks jobs consolidating three email sources (two new) into silver and gold layers for email, activity party, and attachment data',
-      'Develop and optimize Python ETL jobs (PySpark) loading email, contact, and activity data into Dynamics 365; deployed with Docker and Azure DevOps CI/CD',
-      'Handle hundreds to tens of thousands of emails per job; recovered missed email-attachment data in production after a Databricks misconfiguration',
-      'Automate Dynamics 365 sales processes with JavaScript, Power Automate, and Power Apps (sales form for nine cities in 2–3 minutes); maintain a call analytics tool with toxic-word detection via GitLab CI/CD',
+      'Contribute to Python ETL jobs (PySpark) loading email, contact, and activity data into Dynamics 365; deployed with Docker and Azure DevOps CI/CD',
+      'Support Databricks jobs that handle hundreds to tens of thousands of emails each; helped recover missed email-attachment data in production after a Databricks misconfiguration; enhanced the actual email-attachment job',
+      'Contribute to automating Dynamics 365 sales processes with JavaScript, Power Automate, and Power Apps (sales form for nine cities in 2–3 minutes)',
     ],
   },
   {
