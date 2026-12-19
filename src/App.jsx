@@ -1,28 +1,27 @@
-import './App.css'
-import About from './components/About'
-import Footer from './components/Footer'
-import Navbar from './components/Navbar'
+import Sidebar from './components/Sidebar'
 import Hero from './components/Hero'
+import Stats from './components/Stats'
+import About from './components/About'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
 import Skills from './components/Skills'
-import Projects from './components/project/Projects'
-import { motion, useScroll } from "framer-motion";
+import Contact from './components/Contact'
 
 function App() {
-
-  const { scrollYProgress } = useScroll();
-
   return (
     <>
-      <motion.div
-        className="fixed left-0 right-0 top-0 bg-secondary h-1 z-10"
-        style={{ scaleX: scrollYProgress }}
-      />
-      <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Footer />
+      <Sidebar />
+      <main className="mx-auto max-w-3xl px-6 pb-24 lg:ml-64 lg:max-w-none lg:px-16">
+        <div className="mx-auto max-w-3xl">
+          <Hero />
+          <Stats />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Contact />
+        </div>
+      </main>
     </>
   )
 }

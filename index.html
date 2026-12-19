@@ -22,11 +22,24 @@
           'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-NWMKLZ32');</script>
   <!-- End Google Tag Manager -->
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) { }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/public/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kurtlo</title>
-  <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <title>Russel Kurt Nolasco | Software Engineer</title>
+  <meta name="description" content="Portfolio of Russel Kurt Nolasco, a Software Engineer building Java (Spring Boot) services, Databricks/PySpark data pipelines, and Dynamics 365 integrations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Russel Kurt Nolasco | Software Engineer" />
+  <meta property="og:description" content="Software Engineer building Java (Spring Boot) services, Databricks/PySpark data pipelines, and Dynamics 365 integrations." />
 </head>
 
 <body>

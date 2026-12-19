@@ -1,20 +1,10 @@
-import { motion } from "framer-motion";
-
-const Section = ({ children, title, className, ...props }) => {
-    return (
-        <section className={`py-[5rem] px-[1rem] ${className}`} {...props}>
-            <div className="container mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 75 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: 0.2 }}
-                >
-                    <h1 className="text-2xl text-primary font-[700] pb-[1.5rem] text-center">{title}</h1>
-                    {children}
-                </motion.div>
-            </div>
-        </section>
-    )
-}
+const Section = ({ id, number, title, children }) => (
+  <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-16">
+    <h2 id={`${id}-title`} className="mb-8 font-mono text-sm text-muted">
+      {number} — {title}
+    </h2>
+    {children}
+  </section>
+)
 
 export default Section

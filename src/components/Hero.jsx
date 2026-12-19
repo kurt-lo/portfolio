@@ -1,73 +1,51 @@
-import { motion } from "framer-motion";
-import gif from '../assets/images/giphy.gif';
-import cv from '../assets/cv/Russel_Kurt_Nolasco.pdf';
-import { FaGithub } from "react-icons/fa";
-import { FaLinkedin } from "react-icons/fa";
-import { SiGmail } from "react-icons/si";
-import { MdWavingHand } from "react-icons/md";
+import { profile } from '../data/profile'
 
-const Hero = () => {
-  return (
-    <main id="home">
-      <div className="hero min-h-screen bg-base-200">
-        <div className="hero-content pt-[4rem] lg:pt-0 gap-[4rem] flex-col lg:flex-row-reverse">
-          <motion.div
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            <img
-              src={gif}
-              className="max-w-[15rem] lg:max-w-[25rem] rounded-2xl shadow-2xl"
-              alt='A boy sitting on a chair'
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            <div className='text-center lg:text-left'>
-              <span className='flex justify-center lg:justify-start items-center gap-[.5rem]'><span>Hello, I&apos;m</span>
-                <MdWavingHand size={25} className='text-primary animate-wave' />
-              </span>
-              <h1 className="text-3xl sm:text-5xl font-bold">
-                Russel Kurt Nolasco.
-              </h1>
-              <p className="py-6">
-                An aspiring web developer. Dedicated to continuous learning growing in the tech field.
-              </p>
-              <ul className='flex justify-center lg:justify-start gap-[.7rem] pb-[1.5rem]'>
-                <li>
-                  <a href="https://github.com/kurt-lo" target='_blank'>
-                    <FaGithub size={37} />
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.linkedin.com/in/kurtlo/" target='_blank'>
-                    <FaLinkedin size={37} />
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:kurtlonolasco@gmail.com"><SiGmail size={37} /></a>
-                </li>
-              </ul>
-              <div>
-                <a
-                  id="cv"
-                  href={cv}
-                  download
-                  className="btn btn-primary font-[700] font-mono"
-                >
-                  FIND OUT MORE
-                </a>
-              </div>
-            </div>
-          </motion.div>
+const Hero = () => (
+  <section id="home" className="fade-in pb-12 pt-12 lg:pt-20" aria-labelledby="home-title">
+    <div className="mb-8">
+      {profile.heroImage ? (
+        <img
+          src={profile.heroImage}
+          alt={profile.heroImageAlt}
+          className="h-24 w-24 rounded-full border border-line object-cover"
+        />
+      ) : (
+        <div
+          role="img"
+          aria-label={`${profile.shortName} initials`}
+          className="flex h-24 w-24 items-center justify-center rounded-full border border-line font-mono text-2xl font-bold text-heading"
+        >
+          {profile.initials}
         </div>
-      </div>
-    </main>
-  )
-}
+      )}
+    </div>
+    <p className="font-mono text-sm text-muted">Hello, I&apos;m</p>
+    <h1 id="home-title" className="font-mono text-3xl font-bold text-heading sm:text-4xl">
+      {profile.name}
+    </h1>
+    <p className="mt-1 font-mono text-xl text-heading">{profile.title}</p>
+    <p className="mt-4 max-w-xl text-lg">{profile.tagline}</p>
+
+    <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm">
+      <li><a className="link" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a className="link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a className="link" href={`mailto:${profile.links.email}`}>Email</a></li>
+    </ul>
+
+    <div className="mt-8 flex flex-wrap gap-3 font-mono text-sm">
+      <a
+        href={profile.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rounded border border-heading bg-heading px-4 py-2 font-bold text-bg hover:opacity-90"
+      >
+        View resume
+      </a>
+      <a href="#contact" className="rounded border border-line px-4 py-2 text-heading hover:border-heading">
+        Contact
+      </a>
+    </div>
+  </section>
+)
 
 export default Hero
